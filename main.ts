@@ -4,7 +4,7 @@
 // - Round-trip cost is roughly 25-40 bps (10 bps fee + 5 bps slippage each way,
 //   plus pool impact that grows with size), so churn is the main enemy:
 //   rebalancing every 6h lost far more than every 18h, and small top-ups
-//   (< ~3.5% of equity) never paid for themselves. This bot therefore trades
+//   (< ~4% of equity) never paid for themselves. This bot therefore trades
 //   rarely and only in meaningful size.
 // - The final window is 72 bars with no history before it, so it opens with a
 //   diversified probe (35% gross, equal slices of every symbol) instead of
@@ -31,7 +31,7 @@ import { runBars, type BarsState, type OrderInput } from './vendor/makefun-bars.
 const PROBE_GROSS = 0.35;
 const REBALANCE_BARS = 18;
 const SYMBOL_CAP = 0.24;
-const MIN_BUY_FRACTION = 0.035; // of equity; smaller top-ups do not cover costs
+const MIN_BUY_FRACTION = 0.04; // of equity; smaller top-ups do not cover costs
 const STOP_LOSS = 0.03;
 const TRAIL_ARM = 0.03;
 const TRAIL_GIVEBACK = 0.022;
@@ -219,7 +219,7 @@ await runBars({
         let total = 0;
         const raw = new Map<string, number>();
         for (const s of top) {
-          const w = Math.max(0.15, 1 + 22 * s.score) / (1 + 15 * s.vol);
+          const w = Math.max(0.15, 1 + 25 * s.score) / (1 + 15 * s.vol);
           raw.set(s.symbol, w);
           total += w;
         }
